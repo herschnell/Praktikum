@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Praktikumsstellen — Übersicht</title>
+  <style>
+    :root{
+      --bg:#f6fbff;
+      --panel:#ffffff;
+      --muted:#50606e;
+      --text:#052033;
+      --accent:#0d86ff;
+      --accent-2:#ff7a59;
+      --glass-bg: rgba(255,255,255,0.78);
+      --glass-border: rgba(5,32,51,0.08);
+      --card-shadow: 0 14px 36px rgba(5,32,51,0.06);
+      --radius:14px;
+      --focus: 0 10px 30px rgba(13,134,255,0.12);
+      --danger:#d14343;
+      --overlay-bg: rgba(5,32,51,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:32px;
+      font-family:Inter, system-ui, -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 420px at 8% 12%, rgba(13,134,255,0.04), transparent),
+        linear-gradient(180deg,var(--bg),#eef6fb 85%);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      display:flex; align-items:flex-start; justify-content:center;
+    }
+
+    .container{ width:1150px; max-width:100%; display:grid; grid-template-columns:380px 1fr; gap:26px; align-items:start; }
+
+    .panel{
+      background: linear-gradient(180deg,var(--glass-bg), rgba(255,255,255,0.9));
+      border:1px solid var(--glass-border);
+      backdrop-filter: blur(12px) saturate(120%);
+      -webkit-backdrop-filter: blur(12px) saturate(120%);
+      padding:20px; border-radius:var(--radius);
+      box-shadow: var(--card-shadow);
+    }
+
+    header.site{ grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand{ display:flex; gap:14px; align-items:center }
+    .logo{ width:64px; height:64px; border-radius:14px; background: linear-gradient(135deg,var(--accent),var(--accent-2)); color:white; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:20px; box-shadow: 0 12px 34px rgba(13,134,255,0.12); }
+    h1{ font-size:20px; margin:0; color:var(--text) }
+    p.lead{ margin:0; color:var(--muted); font-size:14px }
+
+    .left{ display:flex; flex-direction:column; gap:18px }
+    label{ font-size:13px; color:var(--muted); display:block; margin-bottom:8px }
+    .input, select, textarea{ width:100%; padding:12px 14px; border-radius:12px; font-size:15px; border:1px solid var(--glass-border); background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.88)); box-shadow: inset 0 -1px 0 rgba(5,32,51,0.02); color:var(--text); }
+    .input:focus, select:focus, textarea:focus{ outline:none; box-shadow:var(--focus); border-color: rgba(13,134,255,0.45); }
+    .small{ font-size:13px; color:var(--muted) }
+    .btn{ display:inline-block; padding:12px 16px; border-radius:12px; background:linear-gradient(180deg,var(--accent),#0b6fe6); color:white; border:0; cursor:pointer; font-weight:800; font-size:15px; box-shadow: 0 10px 28px rgba(13,134,255,0.12); }
+    .btn.ghost{ background:transparent; border:1px solid var(--glass-border); color:var(--text); font-weight:700; padding:11px 14px; }
+    .btn.danger{ background:var(--danger); color:white; }
+    .btn.icon-only {
+        padding: 8px; /* Kleinerer Button für Symbole */
+        width: 38px; height: 38px;
+        display: inline-flex;
+        align-items: center; justify-content: center;
+        font-size: 18px; /* Symbolgröße */
+        font-weight: normal; /* Kein fetter Text */
+        box-shadow: none; /* Kein extra Schatten */
+    }
+    .btn.danger.icon-only {
+        background: linear-gradient(180deg, var(--danger), #b03535);
+        color: white;
+    }
+    .search-row{ display:flex; gap:10px; align-items:center }
+    .checkboxes{ display:flex; flex-wrap:wrap; gap:8px }
+    .chip{ padding:8px 12px; border-radius:999px; background:linear-gradient(180deg, rgba(5,32,51,0.02), rgba(5,32,51,0.01)); border:1px solid var(--glass-border); cursor:pointer; font-size:13px; color:var(--text) }
+
+    .results{ display:flex; flex-direction:column; gap:14px }
+    .controls{ display:flex; align-items:center; justify-content:space-between; gap:12px }
+    .counts{ color:var(--muted); font-size:14px }
+    .list{ display:grid; gap:12px }
+    .card{ display:flex; gap:16px; align-items:flex-start; padding:14px; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95)); border:1px solid var(--glass-border); box-shadow: 0 12px 30px rgba(5,32,51,0.04); }
+    .icon{ width:72px; height:72px; flex:0 0 72px; border-radius:12px; display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg, rgba(13,134,255,0.06), rgba(255,122,89,0.03)); border:1px solid rgba(5,32,51,0.03); }
+    .meta{ flex:1 }
+    .tag{ display:inline-block; padding:6px 8px; border-radius:8px; background:linear-gradient(180deg, rgba(5,32,51,0.02), rgba(5,32,51,0.01)); font-size:12px; color:var(--muted); margin-right:8px }
+    .name{ font-weight:900; font-size:17px; margin:0 0 6px 0; color:var(--text) }
+    .addr{ font-size:14px; color:var(--muted); margin:0 0 8px 0 }
+    .contact{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .contact .btn.ghost{ padding:8px 10px; font-size:13px }
+    .empty{ padding:28px; border-radius:12px; text-align:center; color:var(--muted); background:linear-gradient(180deg, rgba(255,255,255,0.95), transparent) }
+
+    .msg{ font-size:13px; margin-top:8px; color:var(--danger) }
+
+    .card:hover{ transform:translateY(-4px); transition:transform 220ms; }
+    .chip:hover{ transform:translateY(-2px); transition:transform 180ms; }
+
+    /* Modal styles */
+    .modal-overlay {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: var(--overlay-bg); display: none;
+        align-items: center; justify-content: center; z-index: 1000;
+        backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    }
+    .modal-content {
+        background: var(--panel); padding: 30px; border-radius: var(--radius);
+        box-shadow: var(--card-shadow); width: 400px; max-width: 90%;
+    }
+    .modal-content label { margin-top: 15px; }
+    .modal-content input, .modal-content textarea { margin-bottom: 15px; }
+    .modal-content button { margin-right: 10px; }
+
+
+    @media (max-width:1024px){
+      .container{ grid-template-columns:1fr; padding:18px }
+      header.site{ flex-direction:column; align-items:flex-start; gap:10px }
+      .icon{ width:56px; height:56px; flex:0 0 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="application" aria-label="Praktikumsstellen">
+    <header class="site panel">
+      <div class="brand">
+        <div class="logo">PF</div>
+        <div>
+          <h1>Praktikumsstellen — Berufe & Orte</h1>
+          <p class="lead">Gefiltert nach Berufsbereich und Ort; Einträge hinzufügen und finden</p>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="small">Sonderpädagogisches Förderzentrum St. Zeno — Bad Reichenhall</div>
+        <div class="small">info@sfz-st-zeno.de</div>
+      </div>
+    </header>
+
+    <aside class="panel left" aria-labelledby="filter-heading">
+      <h3 id="filter-heading" style="margin:0 0 8px 0">Filter & Suche</h3>
+
+      <div class="filters" role="region" aria-label="Filter">
+        <div>
+          <label for="txtSearch">Freitext suchen</label>
+          <div class="search-row">
+            <input id="txtSearch" class="input" type="search" placeholder="Firma, Straße, E-Mail, Telefon..." />
+            <button id="btnClear" class="btn ghost" title="Zurücksetzen">Zurück</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="selCategory">Berufsbereich</label>
+          <input list="dlCategory" id="selCategory" class="input" placeholder="Alle Berufsbereiche" />
+          <datalist id="dlCategory"></datalist>
+        </div>
+
+        <div>
+          <label for="selLocation">Ort</label>
+          <input list="dlLocation" id="selLocation" class="input" placeholder="Alle Orte" />
+          <datalist id="dlLocation"></datalist>
+        </div>
+
+        <div>
+          <label>Direkt wählen</label>
+          <div class="checkboxes" id="quickChips" aria-hidden="false"></div>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--glass-border);margin:10px 0">
+
+      <h3 style="margin:0 0 8px 0">Neuen Betrieb hinzufügen</h3>
+      <form id="addForm" class="addForm" autocomplete="off">
+        <label for="addCategory">Berufsbereich</label>
+        <input list="dlCategoryAdd" id="addCategory" class="input" required placeholder="z. B. Gastronomie und Hotellerie" />
+        <datalist id="dlCategoryAdd"></datalist>
+
+        <label for="addName">Firmenname</label>
+        <input list="dlName" id="addName" class="input" required placeholder="Firmenname" />
+        <datalist id="dlName"></datalist>
+
+        <label for="addLocation">Ort / Gebiet</label>
+        <input list="dlLocationAdd" id="addLocation" class="input" required placeholder="z. B. Bad Reichenhall" />
+        <datalist id="dlLocationAdd"></datalist>
+
+        <label for="addDetails">Adresse / Kontakt / Beschreibung</label>
+        <textarea id="addDetails" class="input" rows="4" placeholder="Telefon, E-Mail, Straße, zusätzliche Infos"></textarea>
+
+        <label for="addPIN">PIN (erforderlich)</label>
+        <div style="display:flex;gap:8px">
+          <input id="addPIN" class="input" type="password" inputmode="numeric" placeholder="PIN eingeben" style="width:100%" />
+        </div>
+        <div id="authMsg" class="msg" style="display:none"></div>
+
+        <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
+          <button type="submit" class="btn">Eintrag hinzufügen</button>
+          <button type="button" id="btnImportSample" class="btn ghost">Beispiel einfügen</button>
+        </div>
+        <div id="addMsg" class="small" style="margin-top:10px;color:var(--muted)"></div>
+      </form>
+    </aside>
+
+    <main class="panel results" role="main" aria-labelledby="results-heading">
+      <div class="controls">
+        <h3 id="results-heading" style="margin:0">Ergebnisse</h3>
+        <div class="counts" id="counts">0 Einträge</div>
+      </div>
+
+      <div id="list" class="list" aria-live="polite"></div>
+
+      <div id="emptyMsg" class="empty" hidden>Keine Einträge gefunden. Bitte Filter anpassen oder neuen Betrieb hinzufügen.</div>
+    </main>
+
+    <footer class="small panel" style="text-align:center">
+      Die Einträge werden lokal im Browser gespeichert und bleiben erhalten, bis die Browserdaten gelöscht werden.
+    </footer>
+  </div>
+
+  <div id="editModal" class="modal-overlay">
+    <div class="modal-content">
+      <h3 style="margin-top:0">Eintrag bearbeiten</h3>
+      <form id="editForm" class="editForm" autocomplete="off">
+        <input type="hidden" id="editIndex" />
+
+        <label for="editCategory">Berufsbereich</label>
+        <input list="dlCategoryAdd" id="editCategory" class="input" required />
+
+        <label for="editName">Firmenname</label>
+        <input list="dlName" id="editName" class="input" required />
+
+        <label for="editLocation">Ort / Gebiet</label>
+        <input list="dlLocationAdd" id="editLocation" class="input" required />
+
+        <label for="editDetails">Adresse / Kontakt / Beschreibung</label>
+        <textarea id="editDetails" class="input" rows="4"></textarea>
+
+        <label for="editPIN">PIN zur Bearbeitung</label>
+        <input id="editPIN" class="input" type="password" inputmode="numeric" placeholder="PIN eingeben" />
+        <div id="editAuthMsg" class="msg" style="display:none"></div>
+
+        <div style="display:flex;gap:10px;margin-top:20px;align-items:center">
+          <button type="submit" class="btn">Speichern</button>
+          <button type="button" class="btn ghost" id="btnCancelEdit">Abbrechen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Vollständige Daten (aus originalem Dokument) ---------- */
+    const initialData = [
+      {category:"Baugewerbe", location:"Bad Reichenhall / Bayerisch Gmain / Piding", name:"Gebr. Schmölzl GmbH & Co.KG", details:"Wappachweg 27; Postfach 1170; D-83455 Bayerisch Gmain; Tel: +49(0)8651-7009-0; Fax: +49(0)8651-7009-112; E-Mail: info@schmoelzl.de"},
+      {category:"Baugewerbe", location:"Bad Reichenhall", name:"Neubauer GmbH & Co. KG", details:"Ludwig-Thoma-Straße 37; 83435 Bad Reichenhall; Telefon: +49 (0)8651 30 08; Fax: +49 (0)8651 89 31; E-Mail: info@neubauer-bau.de"},
+      {category:"Baugewerbe", location:"Piding", name:"Gerüstbau Flach", details:"Berchtesgadener Straße 17; 83451 Piding; Tel.: 0049 (0)8651 / 96 58 590; Fax: 0049 (0)8651 / 96 58 591; Mobil: 0049 (0)151 / 42506671; E-Mail: stephan.flach@gmx.de"},
+      {category:"Baugewerbe", location:"Ramsau", name:"Grassl-Bau GmbH & Co. KG", details:"Im Tal 63 - 65; D-83486 Ramsau; Tel.: +49 (0)8657 1237; Fax : +49 (0)8657 686; E-mail: info@grassl-bau.de"},
+      {category:"Baugewerbe", location:"Bischofswiesen", name:"Johann Hölzl GmbH & Co. KG", details:"Heizung - Sanitär - Tiefbau - Spenglerei; Tristramweg 30, 83483 Bischofswiesen-Stanggaß; Tel: 08652 6 26 26"},
+      {category:"Baugewerbe", location:"Ramsau", name:"Metallbau Max Gschoßmann", details:"Im Reichlfeld 4; 83486 Ramsau; Telefon: 08657/9838006; Mobil: +49 160/97572502; E-mail: info@metallbau-gschossmann.de"},
+      {category:"Baugewerbe", location:"Bad Reichenhall", name:"Fliesen Amato", details:"Aegidiplatz 4; 83435 Bad Reichenhall; Tel: 08651/9650545"},
+      {category:"Baugewerbe", location:"Freilassing", name:"GSH Stefan Gruber (Heizungsinstallation)", details:"Donauschwabenstr. 4; 83395 Freilassing; Tel.: 08654-2187"},
+      {category:"Baugewerbe", location:"Schönau am Königssee", name:"Summek Maler und Trockenbau GmbH", details:"Brandweg 7; 83471 Schönau am Königssee; 08652/97494-0"},
+      {category:"Baugewerbe", location:"Bischofswiesen", name:"Hans Angerer Maler & Trockenbau GmbH", details:"Silbergstr. 91; 83483 Bischofswiesen; 08652/9494-0"},
+      {category:"Betreuung und Soziales", location:"Piding", name:"Kirchlicher Kindergarten Maria Geburt", details:"Wiesenweg 15; 83451 Piding; Leitung: Maria Bichlmaier; Tel.: +49-8651-5959; E-Mail: MBichlmaier@kita.ebmuc.de"},
+      {category:"Betreuung und Soziales", location:"Bad Reichenhall", name:"Kindergarten Leitererweg", details:"Leitererweg 2; 83435 Bad Reichenhall; Leitung: Karin Kaunzner; Tel.: 08651 / 9514099; E-Mail: kindergarten.leitererweg@stadt-bad-reichenhall.de"},
+      {category:"Betreuung und Soziales", location:"Bayerisch Gmain", name:"Kindergarten St. Bruder Klaus", details:"Reichenhaller Straße 7; 83457 Bayerisch Gmain; Telefon: +49 8651 62153; E-Mail: rwolf@kita.ebmuc.de"},
+      {category:"Betreuung und Soziales", location:"Piding", name:"Altenpflegeheim Vivaldo Haus St. Laurentius", details:"Lindenstraße 46; 83451 Piding; Tel.: 08651 6026 – 0; Fax.: 08651 6026 – 44"},
+      {category:"Betreuung und Soziales", location:"Bad Reichenhall", name:"Seniorenwohnen Bad Reichenhall Kirchberg", details:"Thumseestr. 9; 83435 Bad Reichenhall; Telefon +49 (8651) 9561-1100; Fax +49 (08651) 9561-1199"},
+      {category:"Betreuung und Soziales", location:"Freilassing", name:"Kindergarten Sonnenschein", details:"Georg-Wrede-Str. 31; 83395 Freilassing; Sabine Falkenberg +49 8654 3099 455; kiga.sonnenschein@freilassing.de"},
+      {category:"Betreuung und Soziales", location:"Laufen", name:"Katholischer Kindergarten St. Agnes", details:"Lebenauerstr. 2; 83410 Laufen; 08682/7154"},
+      {category:"Betreuung und Soziales", location:"Saaldorf/Surheim", name:"Gemeindekindergarten Saaldorf", details:"Stalberstraße 24; 83416 Saaldorf/Surheim; Tel.: 08654/670930"},
+      {category:"Betreuung und Soziales", location:"Teisendorf", name:"Kindertagesstätte St. Andreas Teisendorf", details:"Teisenbergstr. 7; 83317 Teisendorf; 08666/1088"},
+      {category:"Betreuung und Soziales", location:"Bischofswiesen", name:"Caritas Altenheim St. Felicitas", details:"Sonnleitstraße 62; 83483 Bischofswiesen; 08652 / 9535500"},
+      {category:"Betreuung und Soziales", location:"Bischofswiesen", name:"Pflege- und Altersheim INSULA", details:"Insulaweg 1; 83483 Bischofswiesen; Tel.:08652 590"},
+      {category:"Betreuung und Soziales", location:"Bischofswiesen", name:"Augustinum Kindertagesstätten Berchtesgadener Land", details:"Insulaweg 8; 83483 Bischofswiesen; 08652 59524"},
+      {category:"Betreuung und Soziales", location:"Bischofswiesen", name:"Haus für Kinder Winkl", details:"Pfarrer-Gruber-Straße 8; 83483 Bischofswiesen; 08652 88114; kindergarten@bischofswiesen.de"},
+      {category:"Landwirtschaft", location:"Laufen", name:"Maschinenring Laufen", details:"Niedervillern 36; 83410 Laufen; 08682 / 95480"},
+      {category:"Verkauf/Handel", location:"Piding", name:"EDEKA Goggitsch", details:"Auenstraße 13; 83451 Piding; Tel: +49 8651 7623754; E-Mail: Edeka.goggitsch-piding.sb@edeka.de"},
+      {category:"Verkauf/Handel", location:"Bad Reichenhall", name:"E center M. Dorrer (Münchner Allee)", details:"Münchner Allee 11; 83435 Bad Reichenhall; Tel: +49 8651 7626090; Email: info@edeka-center-dorrer.de"},
+      {category:"Verkauf/Handel", location:"Bad Reichenhall", name:"E center M. Dorrer (Berchtesgadener Straße)", details:"Berchtesgadener Straße 5-7; 83435 Bad Reichenhall; Tel: +49 8651 99628186; Email: info@edeka-center-dorrer.de"},
+      {category:"Verkauf/Handel", location:"Bad Reichenhall", name:"Norma", details:"Reichenbachstraße 9; 83435 Bad Reichenhall"},
+      {category:"Verkauf/Handel", location:"Bad Reichenhall", name:"Netto Marken-Discount", details:"Frühlingstr. 64; 83435 Bad Reichenhall"},
+      {category:"Verkauf/Handel", location:"Bad Reichenhall", name:"KiK Filiale", details:"Innsbrucker Straße 2; 83435 Bad Reichenhall"},
+      {category:"Verkauf/Handel", location:"Bad Reichenhall", name:"Aral-Tankstelle B20 (Andreas Tippelt)", details:"Loferer Str. 29; 83435 Bad Reichenhall; Tel: 08651 2325"},
+      {category:"Verkauf/Handel", location:"Marzoll-Türk/Bad Reichenhall", name:"Marzoller Kramerladen", details:"Untersbergstraße 42; 83435 Marzoll-Türk/Bad Reichenhall; Tel: 08651 984026"},
+      {category:"Verkauf/Handel", location:"Bad Reichenhall", name:"Modehaus Dollinger", details:"Ludwigstraße 8; 83435 Bad Reichenhall; Tel: 08651 95620"},
+      {category:"Verkauf/Handel", location:"Bad Reichenhall", name:"Ernsting's Family", details:"Ludwigstraße 16; 83435 Bad Reichenhall; Tel: 02546 / 9899998"},
+      {category:"Verkauf/Handel", location:"Berchtesgaden", name:"EDEKA Bergwerkstraße", details:"Bergwerkstraße 14-16; 83471 Berchtesgaden; Tel: +49 8652 944966"},
+      {category:"Verkauf/Handel", location:"Schönau am Königssee", name:"Rewe Schönwälder", details:"Triftplatz 5; 83471 Schönau; Hauptmarkt: 08652 6553829; Getränkemarkt: 08652 9783881; Bäckerei: 08652 6553661; dieter.schoenwaelder@t-online.de"},
+      {category:"Verkauf/Handel", location:"Schönau am Königssee", name:"Sport Renoth", details:"Triftplatz 1; 83471 Schönau am Königssee; Tel: 08652/975000; info@sport-renoth.de"},
+      {category:"Verkauf/Handel", location:"Berchtesgaden", name:"Sport Esterle", details:"Weihnachtsschützenplatz 2 1/3; D-83471 Berchtesgaden; Tel: 00 49 / 86 52 / 17 17; office@sport-esterle.de"},
+      {category:"Verkauf/Handel", location:"Berchtesgaden", name:"Müller GmbH & Co. KG Berchtesgaden", details:"Marktplatz 11-13; 83471 Berchtesgaden; Filialleitung: Marina Meier; Tel: 08652 / 9772770"},
+      {category:"Verkauf/Handel", location:"Freilassing", name:"Fressnapf Freilassing", details:"Münchenerstraße 69; 83395 Freilassing; Tel: +49 8654 772450"},
+      {category:"Verkauf/Handel", location:"Freilassing", name:"BayWa Freilassing", details:"Sägewerkstraße 12; 83395 Freilassing; Tel: 08654 690470"},
+      {category:"Verkauf/Handel", location:"Laufen", name:"EDEKA Wolfgang Zeiler", details:"Gottfried-Dachs-Straße 8; 83410 Laufen; Tel: 08682/1798"},
+      {category:"Verkauf/Handel", location:"Traunstein", name:"Mode Belissima", details:"Bahnhofstraße 9a; 83287 Traunstein; Tel: 0861/21161057"},
+      {category:"Produktion", location:"Teisendorf", name:"MAFO Systemtechnik AG", details:"Industriestraße  1-3; D - 83317 Teisendorf; Telefon:+49 8666-9886-0; Fax:+49 8666-9886-11; EMail: info@mafo-systemtechnik.de"},
+      {category:"Produktion", location:"Teisendorf", name:"Ernst Sepp Modell- und Formenbau", details:"Waschau 9; 83317 Teisendorf"},
+      {category:"Produktion", location:"Bischofswiesen", name:"SCHNURR GMBH (Formenbau und Kunststoffverarbeitung)", details:"Im Pfaffenfeld 6; D-83483 Bischofswiesen; INFO@SCHNURR-GMBH.DE; Tel: +49 (0) 8652 9537-0"},
+      {category:"Produktion", location:"Freilassing", name:"Wipro Hochrainer GmbH", details:"Pommernstraße 4; D-83395 Freilassing; Tel.: +49 (0) 8654 4986-0; info@wipro-hochrainer.com"},
+      {category:"Produktion", location:"Bad Reichenhall", name:"Unterweger Blechbearbeitung GmbH & Co. OHG", details:"Gewerkenstraße 17; 83435 Bad Reichenhall; 08651/762120-0"},
+      {category:"Handwerk - Holz", location:"Schönau am Königssee", name:"eder - schreinermeister", details:"Krennstrasse 30; 83471 Schönau am Königssee; Tel: 08652/657656"},
+      {category:"Lageristik", location:"Anger-Aufham", name:"Wäscherei Abel Abel KG", details:"Schrattenbachstraße 19; 83454 Anger-Aufham; Telefon: +49 (0)8656 9888-0; E-Mail: info@abel-anger.de"},
+      {category:"Lageristik", location:"Berchtesgaden", name:"Hofbräuhaus Berchtesgaden", details:"Bräuhausstraße 15; 83471 Berchtesgaden; Telefon: +49 8652 9664-0; info@hb-bgd.de"},
+      {category:"Lageristik", location:"Bad Reichenhall", name:"BÜRGERBRÄU Bad Reichenhall August Röhm & Söhne KG", details:"Waaggasse 1-3; 83435 Bad Reichenhall; Tel: +49 (0)8651/608-0"},
+      {category:"Garten- und Landschaftspflege", location:"Bad Reichenhall", name:"Fridolin Rausch GmbH", details:"Nonn 5; 83435 Bad Reichenhall; info@garten-rausch.de; Telefon: +49 (0) 8651 / 2533"},
+      {category:"Garten- und Landschaftspflege", location:"Schönau am Königssee", name:"Gärtnerei Sommer GbR", details:"Achenweg 8; 83471 Schönau am Königssee; +49 (0) 8652 4233; info@alpenblumen-sommer.de"},
+      {category:"Garten- und Landschaftspflege", location:"Bad Reichenhall", name:"Kur GmbH Bad Reichenhall", details:"Wittelsbacherstraße 15; 83451 Bad Reichenhall; Frau Anja Erber; 0151/16367634"},
+      {category:"Garten- und Landschaftspflege", location:"Bischofswiesen", name:"Cramer Gärtnerei & Orchideenzucht", details:"Zum Steiner 9; 83483 Bischofswiesen; 08652/944903"},
+      {category:"Garten- und Landschaftspflege", location:"Tittmoning", name:"Kreuzer Pflanzen GmbH & Co. KG", details:"Schmerbach 1; 84529 Tittmoning; Tel: 08683/89890; info@kreuzer-pflanzen.de"},
+      {category:"Garten- und Landschaftspflege", location:"Ramsau", name:"Wirtshaus Waldquelle", details:"Riesenbichl 25; 83486 Ramsau; Herr Andreas Bönsch; Tel: 08657/291"},
+      {category:"Friseur / Kosmetik", location:"Laufen", name:"Friseur Hair Lounge (Sanela Gerzic-Sahin)", details:"Mozartplatz 2; 83410 Laufen; Tel: 08682/953084"},
+      {category:"Gastronomie und Hotellerie", location:"Berchtesgaden", name:"Hotel Edelweiß Berchtesgaden", details:"Maximilianstraße 2; D – 83471 Berchtesgaden; Tel: +49 8652 9799-0; info@edelweiss-berchtesgaden.com"},
+      {category:"Gastronomie und Hotellerie", location:"Berchtesgaden", name:"Bräustüberl Berchtesgaden", details:"Bräuhausstr. 13; 83471 Berchtesgaden; Tel: +49 8652 976724; info@braeustueberl-berchtesgaden.de"},
+      {category:"Gastronomie und Hotellerie", location:"Bad Reichenhall", name:"American Bar Burger 98", details:"Poststraße 42; 83435 Bad Reichenhall; 08651 7666525"},
+      {category:"Gastronomie und Hotellerie", location:"Bad Reichenhall", name:"Gasthaus Gruttenstein zum Pfaffei", details:"Gruttensteingasse 9; 83435 Bad Reichenhall; Tel: +49 8651 4665; pfaffei@gmx.net"},
+      {category:"Gastronomie und Hotellerie", location:"Bad Reichenhall", name:"NURCAN'S İMBİSS", details:"Poststraße 24; 83435 Bad Reichenhall; +43 660 2875427"},
+      {category:"Gastronomie und Hotellerie", location:"Bayerisch Gmain", name:"Gästehaus und Restaurant St. Florian", details:"Feuerwehrheimstr. 12-18; D-83457 Bayerisch Gmain; Tel: +49 8651-9563-0; info@feuerwehrheim.de"},
+      {category:"Gastronomie und Hotellerie", location:"Berchtesgaden", name:"Alpenhotel Bergzauber", details:"Renothenweg 2; 83471 Berchtesgaden; 08652/5559"},
+      {category:"Gastronomie und Hotellerie", location:"Berchtesgaden", name:"Alpenhotel Fischer", details:"Königsseer Straße 51; D-83471 Berchtesgaden; Tel: +49 (0)8652 – 9550; info@alpenhotel-fischer.de"},
+      {category:"Bäcker / Konditor", location:"Freilassing", name:"Bäckerei Unterreiner GmbH & Co. KG", details:"Pommernstraße 17; 83395 Freilassing; 08654 / 6001 – 0"},
+      {category:"Bäcker / Konditor", location:"Ainring", name:"Gemeinde Ainring – Bauhof (Verwaltung)", details:"Salzburger Straße 48; 83404 Ainring; 08654 / 575 - 0"},
+      {category:"Bäcker / Konditor", location:"Ainring", name:"Bäckerei Götzinger", details:"Ulrichshöglerstr. 8; 83404 Ainring; Tel: 08654/8281"},
+      {category:"Bäcker / Konditor", location:"Bischofswiesen", name:"Bäckerei Böcklmühle (Andreas Stangassinger)", details:"Böcklweiherstr. 15; 83483 Bischofswiesen; Tel: 08652 2200"},
+      {category:"Bäcker / Konditor", location:"Anger", name:"Wolfgruber Brotkultur KG", details:"Pfaffendorfstr. 9; 83454 Anger; Tel: (0049) 0 8656/213; info@wolfgruberbrotkultur.de"},
+      {category:"Bauhöfe (Berufsorientierung/Übersicht)", location:"Bad Reichenhall", name:"Städtischer Bauhof Bad Reichenhall", details:"Hallgrafenstr. 2C; 83435 Bad Reichenhall; Tel: 08651 / 965030"},
+      {category:"Bauhöfe (Berufsorientierung/Übersicht)", location:"Ainring", name:"Gemeinde Ainring – Bauhof", details:"Salzburger Straße 48; 83404 Ainring; Tel: 08654 / 575 - 0"},
+      {category:"KFZ / Zweiradmechanik", location:"Berchtesgaden", name:"Peugeot Czech Berchtesgaden", details:"Hansererweg 7 1/2; 83471 Berchtesgaden; 086522256"},
+      {category:"KFZ / Zweiradmechanik", location:"Schönau am Königssee", name:"Benischke GmbH & Co. KG", details:"Waldhauserstr. 73; 83471 Schönau am Königssee; Tel: 08652/94910; Fax: 08652/949125"},
+      {category:"KFZ / Zweiradmechanik", location:"Bischofswiesen", name:"Grill Autoservice GmbH & Co. KG", details:"Im Pfaffenfeld 18; 83483 Bischofswiesen; Tel: 08652 64140; info@grill-mobile.de"},
+      {category:"KFZ / Zweiradmechanik", location:"Bad Reichenhall", name:"Autohaus Huber GmbH & Co. KG", details:"Kiblinger Straße 7; D-83435 Bad Reichenhall; TEL. +49 (0)8651 96 36-0; info@vw-audi-huber.de"},
+      {category:"KFZ / Zweiradmechanik", location:"Bad Reichenhall", name:"Hubert Färber GmbH & Co. KG", details:"Glasergasse 1; 83435 Bad Reichenhall; Tel: +49 8651 7171 0; info@auto-faerber.de"},
+      {category:"KFZ / Zweiradmechanik", location:"Teisendorf", name:"Michael Eder Kfz-Werkstätte", details:"Tragmoos 3; 83317 Teisendorf; Tel: 08666 927431"},
+      {category:"KFZ / Zweiradmechanik", location:"Freilassing", name:"Autohaus Unterberger GmbH", details:"Görlitzer Straße 3; 83395 Freilassing; Tel: +49 8654 495-0; autohaus@bmw-unterberger.de"},
+      {category:"KFZ / Zweiradmechanik", location:"Freilassing", name:"ATU Freilassing", details:"Münchener Straße 110; 83395 Freilassing; Tel.08654/776237"},
+      {category:"KFZ / Zweiradmechanik", location:"Ainring-Mitterfelden", name:"Auto Gassner Hyundai", details:"Industriestrasse 2-3; 83404 Ainring-Mitterfelden; Tel: +49 (0) 86 54 / 77 217-20"},
+      {category:"KFZ / Zweiradmechanik", location:"Traunstein", name:"ATU Traunstein", details:"Gewerbepark Kaserne 21; 83278 Traunstein; 0861 1661277"},
+      {category:"KFZ / Zweiradmechanik", location:"Petting", name:"KFZ-Mechatroniker Nutzfahrzeuge Steinmassl Landtechnik", details:"Streulach 1; 83367 Petting; 08686 / 8091"},
+      {category:"KFZ / Zweiradmechanik", location:"Teisendorf", name:"Landtechnik Klinger", details:"Linden 1; 83317 Teisendorf; Tel: 08666 / 98 159-0; info@landtechnik-klinger.de"},
+      {category:"WfbM", location:"Piding", name:"Pidinger Werkstätten GmbH der Lebenshilfe BGL (WfbM)", details:"Hirschloh 1+3; 83451 Piding; 08651/960-162 (Holz); 08651/960-0 (allgemein)"},
+      {category:"WfbM", location:"Bayerisch Gmain", name:"Hohenfried e.V.", details:"Hohenfriedstraße 32; 83457 Bayerisch Gmain; 08651/7001553"},
+      {category:"Sonstiges", location:"Freilassing", name:"Badylon Sport & Freizeit (Bäderbetriebe)", details:"Aumühlweg 9; 83395 Freilassing; 08654 / 3099730"},
+      {category:"Sonstiges", location:"Bad Reichenhall", name:"Kunstakademie Bad Reichenhall", details:"Alte Saline 10; D – 83435 Bad Reichenhall; Tel: +49- (0)8651 3713; info@kunstakademie-reichenhall.de"},
+      {category:"Sonstiges", location:"Bad Reichenhall", name:"Tierheim Bad Reichenhall (Tierpfleger/in)", details:"Teisendorfer Straße 52; 83435 Bad Reichenhall; 08651/2665"},
+      {category:"Sonstiges", location:"Bad Reichenhall", name:"GS-PC – Computer & More (Elektriker in der Informationstechnik)", details:"Kammerbotenstr. 7; 83451 Bad Reichenhall; 08651/765505"},
+      {category:"Sonstiges", location:"Berchtesgaden", name:"Christina Göttges Fotografie", details:"Griesstätterstr. 1; 83471 Berchtesgaden; Tel. 08652 62606; info@fotografie-goettges.de"}
+    ];
+
+    const STORAGE_KEY = "praktikumsstellen_with_auth_v1";
+
+    function loadData(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(raw){
+          const parsed = JSON.parse(raw);
+          if(Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      }catch(e){}
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(initialData));
+      return structuredClone(initialData);
+    }
+    function saveData(arr){ localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+
+    /* ---------- Icon factory (inline SVG) ---------- */
+    function iconFor(category){
+      const c = (category||"").toLowerCase();
+      if(c.includes("bau") || c.includes("zimmerei") || c.includes("holz")) return svg_build();
+      if(c.includes("betreuung") || c.includes("sozial") || c.includes("pflege")) return svg_heart();
+      if(c.includes("landwirt") || c.includes("landwirtschaft")) return svg_tractor();
+      if(c.includes("verkauf") || c.includes("handel") || c.includes("edeka") || c.includes("rewe")) return svg_cart();
+      if(c.includes("produktion") || c.includes("formenbau") || c.includes("montage")) return svg_factory();
+      if(c.includes("fliesen") || c.includes("maler") || c.includes("trockenbau") || c.includes("handwerk")) return svg_hammer();
+      if(c.includes("lager") || c.includes("logistik") || c.includes("wäscherei")) return svg_box();
+      if(c.includes("garten") || c.includes("gärtnerei") || c.includes("landschaft")) return svg_leaf();
+      if(c.includes("friseur") || c.includes("kosmetik")) return svg_scissors();
+      if(c.includes("gastronomie") || c.includes("hotel") || c.includes("imbiss") || c.includes("restaurant")) return svg_coffee();
+      if(c.includes("bäck") || c.includes("konditor")) return svg_bread();
+      if(c.includes("kfz") || c.includes("auto") || c.includes("mechatronik")) return svg_car();
+      if(c.includes("wfbm") || c.includes("werkstätten")) return svg_tools();
+      return svg_star();
+    }
+    function svg_build(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><rect x="8" y="18" width="48" height="38" rx="4" stroke="#0d86ff" stroke-width="3" fill="rgba(13,134,255,0.06)"/><rect x="16" y="26" width="8" height="10" fill="#0d86ff"/><rect x="30" y="26" width="8" height="10" fill="#0d86ff"/><rect x="44" y="26" width="8" height="10" fill="#0d86ff"/></svg>`;}
+    function svg_heart(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><path d="M32 50s-20-12.5-20-25.5S19 6 32 20c13-14 20 4.5 20 4.5S52 37.5 32 50z" fill="#ff6b6b"/></svg>`;}
+    function svg_tractor(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><rect x="6" y="28" width="36" height="18" rx="2" fill="#0d86ff"/><circle cx="50" cy="48" r="6" fill="#0a3f73"/><circle cx="18" cy="48" r="8" fill="#0a3f73"/></svg>`;}
+    function svg_cart(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><path d="M12 18h6l6 22h20l6-14H20" stroke="#0d86ff" stroke-width="3" fill="rgba(13,134,255,0.05)"/><circle cx="22" cy="50" r="3" fill="#0d86ff"/><circle cx="44" cy="50" r="3" fill="#0d86ff"/></svg>`;}
+    function svg_factory(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><rect x="6" y="32" width="52" height="18" fill="rgba(13,134,255,0.05)" stroke="#0d86ff" stroke-width="2"/><path d="M12 32 L20 20 L28 32" stroke="#0d86ff" stroke-width="2" fill="none"/><rect x="14" y="38" width="6" height="8" fill="#0d86ff"/></svg>`;}
+    function svg_hammer(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><rect x="10" y="40" width="36" height="6" rx="2" fill="#0d86ff"/><rect x="38" y="18" width="12" height="14" rx="2" fill="#ff7a59"/></svg>`;}
+    function svg_box(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><path d="M8 22 L32 8 L56 22 L32 36z" fill="rgba(13,134,255,0.05)" stroke="#0d86ff" stroke-width="2"/><path d="M8 22v18l24 14 24-14V22" stroke="#0d86ff" stroke-width="2" fill="none"/></svg>`;}
+    function svg_leaf(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><path d="M8 36c12-18 28-20 44-12-8 12-20 22-36 22 2-6 2-10-8-10z" fill="#10b981"/></svg>`;}
+    function svg_scissors(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><circle cx="18" cy="44" r="6" stroke="#0d86ff" stroke-width="2" fill="rgba(13,134,255,0.04)"/><circle cx="42" cy="20" r="6" stroke="#0d86ff" stroke-width="2" fill="rgba(13,134,255,0.04)"/><path d="M22 38 L44 26" stroke="#0d86ff" stroke-width="3"/></svg>`;}
+    function svg_coffee(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><rect x="10" y="22" width="32" height="22" rx="4" fill="rgba(13,134,255,0.04)" stroke="#0d86ff" stroke-width="2"/><path d="M44 28h6a4 4 0 1 1 0 8h-6" stroke="#0d86ff" stroke-width="2" fill="none"/></svg>`;}
+    function svg_bread(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><path d="M12 36c6-12 34-14 40 0v6H12v-6z" fill="#f59e0b"/></svg>`;}
+    function svg_car(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><rect x="8" y="26" width="48" height="18" rx="4" fill="rgba(13,134,255,0.04)" stroke="#0d86ff" stroke-width="2"/><circle cx="20" cy="48" r="4" fill="#0d86ff"/><circle cx="44" cy="48" r="4" fill="#0d86ff"/></svg>`;}
+    function svg_tools(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><path d="M10 46 L26 30" stroke="#0d86ff" stroke-width="3"/><path d="M26 30 L36 40" stroke="#ff7a59" stroke-width="3"/></svg>`;}
+    function svg_star(){ return `<svg viewBox="0 0 64 64" width="56" height="56"><path d="M32 8 L38 26 L56 26 L42 36 L48 54 L32 44 L16 54 L22 36 L8 26 L26 26 Z" fill="#94a3b8"/></svg>`;}
+
+    /* ---------- App state & elements ---------- */
+    let items = loadData();
+    const listEl = document.getElementById("list");
+    const countsEl = document.getElementById("counts");
+    const dlCategory = document.getElementById("dlCategory");
+    const dlCategoryAdd = document.getElementById("dlCategoryAdd");
+    const dlLocation = document.getElementById("dlLocation");
+    const dlLocationAdd = document.getElementById("dlLocationAdd");
+    const dlName = document.getElementById("dlName");
+    const selCategory = document.getElementById("selCategory");
+    const selLocation = document.getElementById("selLocation");
+    const txtSearch = document.getElementById("txtSearch");
+    const btnClear = document.getElementById("btnClear");
+    const quickChips = document.getElementById("quickChips");
+    const emptyMsg = document.getElementById("emptyMsg");
+    const addForm = document.getElementById("addForm");
+    const addMsg = document.getElementById("addMsg");
+    const btnImportSample = document.getElementById("btnImportSample");
+    const addCategory = document.getElementById("addCategory");
+    const addLocation = document.getElementById("addLocation");
+    const addName = document.getElementById("addName");
+    // const addPassword = document.getElementById("addPassword"); // Entfernt
+    const addPIN = document.getElementById("addPIN");
+    const authMsg = document.getElementById("authMsg");
+
+    /* Modal elements */
+    const editModal = document.getElementById("editModal");
+    const editForm = document.getElementById("editForm");
+    const btnCancelEdit = document.getElementById("btnCancelEdit");
+    const editIndex = document.getElementById("editIndex");
+    const editCategory = document.getElementById("editCategory");
+    const editName = document.getElementById("editName");
+    const editLocation = document.getElementById("editLocation");
+    const editDetails = document.getElementById("editDetails");
+    const editPIN = document.getElementById("editPIN");
+    const editAuthMsg = document.getElementById("editAuthMsg");
+
+    function unique(arr){ return [...new Set(arr.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de',{sensitivity:'base'})); }
+    function escapeHtml(s){ return String(s||"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;"); }
+
+    /* ---------- Auth config (Passwort entfernt, PIN bleibt verdeckt) ---------- */
+    // const REQUIRED_PASSWORD = "Praktiktikum"; // Entfernt
+    const REQUIRED_PIN = "3333";
+
+    /* ---------- Populate datalists for Autocomplete ---------- */
+    function rebuildDatalists(){
+      const cats = unique(items.map(i=>i.category));
+      const locs = unique(items.map(i=>i.location));
+      const names = unique(items.map(i=>i.name));
+
+      dlCategory.innerHTML = cats.map(c=>`<option value="${escapeHtml(c)}">`).join("");
+      dlCategoryAdd.innerHTML = dlCategory.innerHTML;
+      dlLocation.innerHTML = locs.map(l=>`<option value="${escapeHtml(l)}">`).join("");
+      dlLocationAdd.innerHTML = dlLocation.innerHTML;
+      dlName.innerHTML = names.map(n=>`<option value="${escapeHtml(n)}">`).join("");
+
+      quickChips.innerHTML = "";
+      cats.slice(0,20).forEach(c=>{
+        const btn = document.createElement("button");
+        btn.type="button"; btn.className="chip"; btn.textContent=c;
+        btn.addEventListener("click", ()=>{ selCategory.value = c; applyFilters(); });
+        quickChips.appendChild(btn);
+      });
+    }
+
+    /* ---------- CRUD Functions (Delete & Edit) ---------- */
+
+    function deleteEntry(index) {
+        const pin = prompt(`Bitte PIN zum Löschen eingeben:`); // Text entfernt
+        if (pin === REQUIRED_PIN) {
+            items.splice(index, 1);
+            saveData(items);
+            rebuildDatalists();
+            applyFilters();
+            alert("Eintrag gelöscht.");
+        } else if (pin !== null) {
+            alert("Falsche PIN. Löschvorgang abgebrochen.");
+        }
+    }
+
+    function openEditModal(index) {
+        const entry = items[index];
+        editIndex.value = index;
+        editCategory.value = entry.category;
+        editName.value = entry.name;
+        editLocation.value = entry.location;
+        editDetails.value = entry.details;
+        editPIN.value = "";
+        editAuthMsg.style.display = "none";
+        editModal.style.display = "flex";
+    }
+
+    btnCancelEdit.addEventListener("click", () => {
+        editModal.style.display = "none";
+    });
+
+    editForm.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        editAuthMsg.style.display = "none";
+
+        const index = parseInt(editIndex.value);
+        const pin = editPIN.value;
+
+        if (pin !== REQUIRED_PIN) {
+            editAuthMsg.style.display = "block";
+            editAuthMsg.textContent = "Ungültige PIN. Bearbeitung wurde nicht gespeichert.";
+            return;
+        }
+
+        // Update entry
+        items[index] = {
+            category: editCategory.value.trim(),
+            location: editLocation.value.trim(),
+            name: editName.value.trim(),
+            details: editDetails.value.trim()
+        };
+
+        saveData(items);
+        rebuildDatalists();
+        applyFilters();
+        editModal.style.display = "none";
+        alert("Eintrag erfolgreich aktualisiert.");
+    });
+
+
+    /* ---------- Render list (Updated to include icon edit/delete buttons) ---------- */
+    function renderList(filtered){
+      listEl.innerHTML = "";
+      countsEl.textContent = `${filtered.length} Einträge`;
+      if(filtered.length === 0){ emptyMsg.hidden = false; return; } else emptyMsg.hidden = true;
+
+      filtered.forEach((entry, indexInFilteredList)=>{
+        // Find original index in global 'items' array
+        const originalIndex = items.findIndex(item => item.category === entry.category && item.name === entry.name && item.location === entry.location && item.details === entry.details);
+
+        const card = document.createElement("article"); card.className="card";
+
+        const iconWrap = document.createElement("div"); iconWrap.className="icon";
+        iconWrap.innerHTML = iconFor(entry.category);
+
+        const meta = document.createElement("div"); meta.className="meta";
+        const tags = document.createElement("div"); tags.style.marginBottom="8px";
+        tags.innerHTML = `<span class="tag">${escapeHtml(entry.category)}</span><span class="tag">${escapeHtml(entry.location)}</span>`;
+
+        const name = document.createElement("h4"); name.className="name"; name.textContent = entry.name;
+        const addr = document.createElement("div"); addr.className="addr"; addr.textContent = entry.details;
+
+        const contact = document.createElement("div"); contact.className="contact";
+        const emailMatch = (entry.details||"").match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+        const telMatch = (entry.details||"").match(/(\+?\d[\d \-/()]{5,}\d)/);
+        let actions = "";
+        if(emailMatch) actions += `<button class="btn ghost" data-mail="${emailMatch[0]}">E-Mail</button>`;
+        if(telMatch) actions += `<button class="btn ghost" data-tel="${telMatch[0]}">Anrufen</button>`;
+        actions += `<button class="btn ghost" data-copy="${escapeHtml(entry.details)}">Kopieren</button>`;
+
+        // NEU: Edit and Delete buttons als Symbole
+        actions += `<button class="btn ghost icon-only" data-action="edit" data-index="${originalIndex}" title="Eintrag bearbeiten">⚙️</button>`;
+        actions += `<button class="btn danger icon-only" data-action="delete" data-index="${originalIndex}" title="Eintrag löschen">🚫</button>`;
+
+        contact.innerHTML = actions;
+
+        contact.addEventListener("click", e=>{
+          const btn = e.target.closest("button"); if(!btn) return;
+          if(btn.dataset.mail) window.location.href = `mailto:${btn.dataset.mail}`;
+          else if(btn.dataset.tel) window.location.href = `tel:${btn.dataset.tel.replace(/[^\d+]/g,'')}`;
+          else if(btn.dataset.copy){
+            navigator.clipboard?.writeText(btn.dataset.copy).then(()=>{ const old=btn.textContent; btn.textContent="Kopiert"; setTimeout(()=>btn.textContent=old,1400); }).catch(()=>{ btn.textContent="Fehler"; setTimeout(()=>btn.textContent="Kopieren",1200); });
+          }
+          else if (btn.dataset.action === "edit") {
+            openEditModal(parseInt(btn.dataset.index));
+          }
+          else if (btn.dataset.action === "delete") {
+            if (confirm("Sicher, dass Sie diesen Eintrag löschen möchten?")) {
+                deleteEntry(parseInt(btn.dataset.index));
+            }
+          }
+        });
+
+        meta.appendChild(tags); meta.appendChild(name); meta.appendChild(addr); meta.appendChild(contact);
+        card.appendChild(iconWrap); card.appendChild(meta);
+        listEl.appendChild(card);
+      });
+    }
+
+    /* ---------- Filtering ---------- */
+    function applyFilters(){
+      const cat = selCategory.value.trim();
+      const loc = selLocation.value.trim();
+      const q = txtSearch.value.trim().toLowerCase();
+      const filtered = items.filter(it=>{
+        if(cat && it.category !== cat) return false;
+        if(loc && it.location !== loc) return false;
+        if(q){
+          const hay = (it.name + " " + it.details + " " + it.category + " " + it.location).toLowerCase();
+          if(!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      renderList(filtered);
+    }
+
+    /* ---------- Wire events & persistence ---------- */
+    txtSearch.addEventListener("input", applyFilters);
+    selCategory.addEventListener("input", applyFilters);
+    selLocation.addEventListener("input", applyFilters);
+    btnClear.addEventListener("click", ()=>{ txtSearch.value=""; selCategory.value=""; selLocation.value=""; applyFilters(); });
+
+    addForm.addEventListener("submit", (ev)=>{
+      ev.preventDefault();
+      authMsg.style.display = "none"; authMsg.textContent = "";
+
+      const cat = addCategory.value.trim();
+      const name = addName.value.trim();
+      const loc = addLocation.value.trim();
+      const details = document.getElementById("addDetails").value.trim();
+      // const pwd = addPassword.value; // Entfernt
+      const pin = addPIN.value;
+
+      if(!cat || !name || !loc){ addMsg.textContent = "Bitte Berufsbereich, Firmenname und Ort ausfüllen"; return; }
+
+      // const passwordOk = (pwd === REQUIRED_PASSWORD); // Entfernt
+      const pinOk = (pin === REQUIRED_PIN);
+
+      // Logik angepasst: Nur PIN-Prüfung
+      if(!pinOk){
+        authMsg.style.display = "block";
+        authMsg.textContent = "Ungültige PIN. Eintrag wurde nicht gespeichert.";
+        return;
+      }
+
+      // clear auth fields after successful auth
+      // addPassword.value = ""; // Entfernt
+      addPIN.value = "";
+      authMsg.style.display = "none";
+
+      const entry = {category:cat, location:loc, name:name, details:details || ""};
+      items.unshift(entry);
+      saveData(items);
+      rebuildDatalists();
+      applyFilters();
+      addForm.reset();
+      addMsg.textContent = "Eintrag hinzugefügt";
+      setTimeout(()=> addMsg.textContent = "",2000);
+    });
+
+    btnImportSample.addEventListener("click", ()=>{
+      addCategory.value = "Gastronomie und Hotellerie";
+      addName.value = "Café Beispiel";
+      addLocation.value = "Bad Reichenhall";
+      document.getElementById("addDetails").value = "Musterstraße 1; Tel: 0123/456789; info@cafe-beispiel.de";
+    });
+
+    /* ---------- Init ---------- */
+    rebuildDatalists();
+    applyFilters();
+
+    /* Optional: console reset */
+    window.localReset = function(){
+      if(confirm && confirm("Alle lokal gespeicherten Einträge zurücksetzen?")){
+        localStorage.removeItem(STORAGE_KEY);
+        items = loadData();
+        rebuildDatalists();
+        applyFilters();
+        alert("Zurückgesetzt");
+      }
+    };
+  </script>
+</body>
+</html>
